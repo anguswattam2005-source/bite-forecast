@@ -250,7 +250,7 @@ $('q').onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault()
 $('res').onclick=e=>{const b=e.target.closest('button');if(b)take(+b.dataset.i)};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find')){R=[];paint()}});
 // your location (a page shown inside Claude is not allowed to ask)
-if(!navigator.geolocation||(document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.('geolocation')===false||self!==top.window&&location.hostname!='localhost')$('me').hidden=true;
+if(!navigator.geolocation||(document.permissionsPolicy||document.featurePolicy)?.allowsFeature?.('geolocation')===false||window.self!==window.top)$('me').hidden=true;
 $('me').onclick=()=>{$('me').textContent='Finding…';navigator.geolocation.getCurrentPosition(g=>{$('me').textContent='Near me';$('q').value='';const[d,p]=nearest(g.coords.latitude,g.coords.longitude);go(g.coords.latitude,g.coords.longitude,'Near you',d<60?'Close to '+p[0]:'')},()=>{$('me').textContent='Near me';$('area').textContent='Your location is switched off for this site. Search for a place instead.'},{timeout:10000,maximumAge:300000})};
 $('orbit').onclick=async()=>{try{const on=await map.orbit(P);$('orbit').textContent=on?'Back to the map':'Fly around in 3D';top()}catch{$('orbit').textContent='3D is not available here'}};
 
