@@ -1,0 +1,9 @@
+{
+ "threshold": 85,
+ "species": "all",
+ "places": [
+  { "name": "Strandfontein", "lat": -34.09, "lon": 18.55 },
+  { "name": "Kenton-on-Sea", "lat": -33.69, "lon": 26.68 },
+  { "name": "Tofo", "lat": -23.85, "lon": 35.55 }
+ ]
+}
